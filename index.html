@@ -206,7 +206,7 @@
 
     <div class="player-card">
       <video id="player" controls playsinline preload="metadata" poster="storyboard.png">
-        <source id="videoSource" src="ultrawell_explainer_mobile_720p.mp4?v=2" type="video/mp4" />
+        <source id="videoSource" src="ultrawell_explainer_mobile_720p.mp4?v=3" type="video/mp4" />
         Your browser does not support HTML5 video.
       </video>
       <div class="controls-bar">
@@ -215,15 +215,15 @@
           <button class="q-btn active" id="btn720" onclick="setQuality('720')">720p Mobile (Fast)</button>
           <button class="q-btn" id="btn1080" onclick="setQuality('1080')">1080p Full HD</button>
         </div>
-        <div class="meta-pill">104 sec · V2 Studio Cut · Audio + Captions</div>
+        <div class="meta-pill">119 sec · V3 Studio Voice Cut · Audio + Captions</div>
       </div>
     </div>
 
     <div class="actions">
-      <a class="btn btn-primary" href="ultrawell_explainer_1080p.mp4?v=2" download="ULTRAWELL_3D_Explainer_1080p_V2.mp4">
+      <a class="btn btn-primary" href="ultrawell_explainer_1080p.mp4?v=3" download="ULTRAWELL_3D_Explainer_1080p_V3.mp4">
         ⬇ Download Full HD (1080p MP4)
       </a>
-      <a class="btn btn-secondary" href="ultrawell_explainer_mobile_720p.mp4?v=2" download="ULTRAWELL_3D_Explainer_Mobile_720p_V2.mp4">
+      <a class="btn btn-secondary" href="ultrawell_explainer_mobile_720p.mp4?v=3" download="ULTRAWELL_3D_Explainer_Mobile_720p_V3.mp4">
         📱 Download Mobile (720p MP4)
       </a>
       <a class="btn btn-secondary" href="https://github.com/jboony12/ultrawell-explainer-video/blob/main/CANINE_HIGH_PROTEIN_RESEARCH.md" target="_blank" rel="noopener">
@@ -264,7 +264,7 @@
       const source = document.getElementById('videoSource');
       const currentTime = video.currentTime;
       const wasPlaying = !video.paused;
-      source.src = q === '1080' ? 'ultrawell_explainer_1080p.mp4?v=2' : 'ultrawell_explainer_mobile_720p.mp4?v=2';
+      source.src = q === '1080' ? 'ultrawell_explainer_1080p.mp4?v=3' : 'ultrawell_explainer_mobile_720p.mp4?v=3';
       document.getElementById('btn720').classList.toggle('active', q === '720');
       document.getElementById('btn1080').classList.toggle('active', q === '1080');
       video.load();
