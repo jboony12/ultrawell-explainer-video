@@ -61,7 +61,16 @@ ULTRAWELL Pets (backed by **Country Vet®'s 30+ years** of nutritional expertise
 
 ---
 
-## 6. Dry-Matter & Daily Cost Comparison (50 lb Adult Dog · 284 g/day)
+## 6. Deep Dive: Extrusion Food Science & Why Starch Was Historically Required
+
+- **Starch Gelatinization ("Starch Cook"):** During conventional dry kibble cooking, ground ingredients are hydrated and heated under moisture and shear (conditioning ~93°C / 24%+ moisture). Starch granules swell, rupture, and transform into a cohesive, stretchy thermoplastic gel—functioning **much like gluten in bread dough** (*Global Pet Industry*, 2024; Kansas State University extrusion research).
+- **Structural Cohesion & Kibble Durability:** That gelatinized starch matrix acts as the structural glue that binds meat meals and fats together, allows steam expansion and airy texture, and prevents finished kibble from crumbling to dust in the bag. Because of these process physics, conventional adult dry dog foods typically require **30–40%+ starch** (up to 50%+ in economy formulas).
+- **The "Grain-Free" Starch Myth:** Removing cereal grains (corn, wheat, rice) does not remove the process's need for starch. Research on grain-free extruded diets (`PMC6735727`, `PMC7201077`, `PMC9739134`) confirms manufacturers simply substitute cereal starches with equally dense tuber and legume starches (**peas, lentils, chickpeas, potatoes, tapioca**) to achieve the same binding and expansion—leaving total carbohydrate loads high and rapidly digestible (`PMC8621379`).
+- **ULTRAWELL's Binding Breakthrough:** Rather than relying on heavy starch gelatinization, ULTRAWELL's purposeful-binder process pairs **pork gelatin**, **dried egg protein concentrate**, **sun-cured ground miscanthus grass**, and **pumpkin** to hold **40% min protein (98% animal-sourced)** and **26% min fat** in a durable, shelf-stable kibble at **<10% net digestible carbs** once fiber is subtracted.
+
+---
+
+## 7. Dry-Matter & Daily Cost Comparison (50 lb Adult Dog · 284 g/day)
 
 | Format | DM Protein | DM Fat | DM Carbs | Handling | Daily Cost (50 lb Dog) |
 |---|---|---|---|---|---|
@@ -75,8 +84,9 @@ ULTRAWELL Pets (backed by **Country Vet®'s 30+ years** of nutritional expertise
 
 ## References
 1. National Research Council (NRC). (2006). *Nutrient Requirements of Dogs and Cats*. Washington, DC: The National Academies Press.
-2. NIH / PubMed Central Review (2024). Canine carbohydrate metabolism and gluconeogenesis. `PMC11188962`.
+2. NIH / PubMed Central Review (2024). *The role of carbohydrates in canine and feline nutrition*. `PMC11188962`.
 3. Hewson-Hughes, A. K., et al. (2013). Geometric analysis of macronutrient selection in breeds of the domestic dog, *Canis lupus familiaris*. *Behavioral Ecology*, 24(1), 293–304. `PMC3518205`.
 4. Bierer, T. L., & Bui, L. M. (2004). High-protein low-carbohydrate diets enhance weight loss in dogs. *The Journal of Nutrition*, 134(8 Suppl), 2087S–2089S.
 5. *Translational Animal Science* (2025). Postprandial energy expenditure, fat oxidation, and glycemic/glucagon responses to high-protein, low-carbohydrate canine diets. `PMC11884651`.
-6. ULTRAWELL Pets (`https://www.ultrawellpets.com`) — Guaranteed Analysis, 25-Brand Carbohydrate Audit, and Feeding Calculator (50 lb adult dog, 284 g/day, 24 lb bag @ $115.99).
+6. Kansas State University / Graham, N. *Pet Food Extrusion Process Effects on Starch Gelatinization*; *Foods* (2021) Extrusion Processing Modifications of a Dog Kibble (`PMC8621379`); Pezzali & Aldrich (2019) Ancient Grains & Grain-Free Starch Extrusion (`PMC6735727`, `PMC7201077`, `PMC9739134`); *Global Pet Industry* (2024) Formulation Requirements on Moisture and Starch for Extrusion.
+7. ULTRAWELL Pets (`https://www.ultrawellpets.com`) — Guaranteed Analysis, 25-Brand Carbohydrate Audit, and Feeding Calculator (50 lb adult dog, 284 g/day, 24 lb bag @ $115.99).
