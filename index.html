@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ULTRAWELL Pets — 3D High-Protein, Low-Carb Explainer Video</title>
+  <title>ULTRAWELL Pets — Media &amp; Science Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,6 +19,7 @@
       --rust: #9D432C;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top, #0d2a42 0%, var(--navy) 65%);
@@ -27,13 +28,13 @@
       line-height: 1.5;
     }
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 16px 56px;
+      padding: 28px 16px 64px;
     }
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 32px;
     }
     .badge {
       display: inline-block;
@@ -49,16 +50,84 @@
       margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(26px, 5vw, 40px);
+      font-size: clamp(28px, 5vw, 44px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .subtitle {
       color: var(--muted);
-      font-size: clamp(14px, 2.8vw, 17px);
-      max-width: 680px;
-      margin: 0 auto;
+      font-size: clamp(14px, 2.6vw, 17px);
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(16, 32, 57, 0.85);
+      border: 1px solid rgba(223, 181, 121, 0.28);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-pill:hover {
+      background: rgba(223, 181, 121, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .hub-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 20px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(223, 181, 121, 0.2);
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+      background: rgba(157, 67, 44, 0.28);
+      border: 1px solid rgba(157, 67, 44, 0.65);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .section-tag.gold-tag {
+      background: rgba(223, 181, 121, 0.12);
+      border-color: rgba(223, 181, 121, 0.4);
+      color: var(--gold);
     }
     .player-card {
       background: var(--panel);
@@ -66,12 +135,30 @@
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     video {
       display: block;
       width: 100%;
+      background: #020c14;
+    }
+    .video-16x9 {
       aspect-ratio: 16 / 9;
+    }
+    .video-9x16-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid rgba(223, 181, 121, 0.35);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .video-9x16 {
+      aspect-ratio: 9 / 16;
+      width: 100%;
+      display: block;
       background: #020c14;
     }
     .controls-bar {
@@ -81,11 +168,12 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 18px;
-      background: rgba(5, 28, 44, 0.75);
+      background: rgba(5, 28, 44, 0.78);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .quality-switch {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
@@ -106,6 +194,10 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+    .q-btn:hover {
+      border-color: var(--gold);
+      background: rgba(223, 181, 121, 0.12);
+    }
     .q-btn.active {
       background: var(--gold);
       color: var(--navy);
@@ -120,7 +212,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
     .btn {
       display: flex;
@@ -132,9 +224,10 @@
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
       text-align: center;
     }
+    .btn:hover { opacity: 0.94; }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: linear-gradient(135deg, #dfb579, #c4934f);
@@ -143,17 +236,20 @@
     .btn-secondary {
       background: var(--panel-light);
       color: var(--cream);
-      border: 1px solid rgba(223, 181, 121, 0.3);
+      border: 1px solid rgba(223, 181, 121, 0.32);
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
     .card {
-      background: rgba(16, 32, 57, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(16, 32, 57, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 14px;
       padding: 18px;
     }
@@ -170,103 +266,401 @@
       color: #d5dfec;
     }
     .storyboard-section {
-      background: rgba(16, 32, 57, 0.6);
+      background: rgba(16, 32, 57, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 18px;
     }
-    .storyboard-section h2 {
-      font-size: 18px;
+    .storyboard-section h3 {
+      font-size: 16px;
       margin-bottom: 12px;
       color: var(--gold);
+      letter-spacing: 0.02em;
     }
     .storyboard-section img {
       width: 100%;
       border-radius: 10px;
       display: block;
     }
+    .social-split {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(16, 32, 57, 0.65);
+      border: 1px solid rgba(223, 181, 121, 0.22);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .social-copy h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--cream);
+    }
+    .social-copy p {
+      color: #d5dfec;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .bullet-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .bullet-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #e4ebf4;
+      background: rgba(5, 28, 44, 0.52);
+      border: 1px solid rgba(223, 181, 121, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bullet-dot {
+      color: var(--gold);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .stat-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(223, 181, 121, 0.1);
+      border: 1px solid rgba(223, 181, 121, 0.3);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .resource-card {
+      background: linear-gradient(160deg, rgba(22, 43, 74, 0.92), rgba(16, 32, 57, 0.88));
+      border: 1px solid rgba(223, 181, 121, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      scroll-margin-top: 20px;
+    }
+    .resource-card .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .resource-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .resource-card p {
+      font-size: 14px;
+      color: #d5dfec;
+      margin-bottom: 12px;
+    }
+    .resource-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sub-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+    .sub-link a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .sub-link a:hover { text-decoration: underline; }
     footer {
       text-align: center;
-      margin-top: 28px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
       color: var(--muted);
     }
-    footer a { color: var(--gold); text-decoration: none; }
+    footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .social-split {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .controls-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- 1. Header & Quick-Nav Pills -->
     <header>
-      <div class="badge">ULTRAWELL™ PETS · 3D EXPLAINER VIDEO</div>
+      <div class="badge">ULTRAWELL™ PETS · MEDIA &amp; SCIENCE HUB</div>
       <h1>Nutrition Inspired by Their Nature</h1>
       <p class="subtitle">
-        High-protein, low-carb canine science, 1956 extrusion history vs. ULTRAWELL's &lt;10% net-carb breakthrough, and how it stacks up against air-dried, freeze-dried, and fresh pet foods.
+        Explore the complete ULTRAWELL™ campaign: our 3D Explainer Video, 30-Second Vertical Social Ad, Narrated Canine Science Slideshow, Interactive Slide Deck, and Peer-Reviewed Deep-Dive Research.
       </p>
+      <nav class="quick-nav" aria-label="Media Hub Sections">
+        <a class="nav-pill" href="#explainer-v4">🎬 3D Explainer V4</a>
+        <a class="nav-pill" href="#social-ad">📱 30s Social Ad (9:16)</a>
+        <a class="nav-pill" href="#science-slideshow">🔬 Science Slideshow</a>
+        <a class="nav-pill" href="#science-deck">🖥️ Interactive Deck</a>
+        <a class="nav-pill" href="#deep-dive">📚 Deep-Dive Research</a>
+      </nav>
     </header>
 
-    <div class="player-card">
-      <video id="player" controls playsinline preload="metadata" poster="storyboard.png">
-        <source id="videoSource" src="ultrawell_explainer_mobile_720p.mp4?v=4" type="video/mp4" />
-        Your browser does not support HTML5 video.
-      </video>
-      <div class="controls-bar">
-        <div class="quality-switch">
-          <span>Playback:</span>
-          <button class="q-btn active" id="btn720" onclick="setQuality('720')">720p Mobile (Fast)</button>
-          <button class="q-btn" id="btn1080" onclick="setQuality('1080')">1080p Full HD</button>
+    <!-- 2. Main 3D Explainer Video V4 (16:9) -->
+    <section id="explainer-v4" class="hub-section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Flagship 16:9 Showcase</div>
+          <h2 class="section-title">3D High-Protein, Low-Carb Explainer Video (V4)</h2>
         </div>
-        <div class="meta-pill">119 sec · V4 Studio Cut · Audio + Captions</div>
+        <span class="section-tag gold-tag">119 sec · 16:9 Widescreen</span>
       </div>
-    </div>
 
-    <div class="actions">
-      <a class="btn btn-primary" href="ultrawell_explainer_1080p.mp4?v=4" download="ULTRAWELL_3D_Explainer_1080p_V4.mp4">
-        ⬇ Download Full HD (1080p MP4)
-      </a>
-      <a class="btn btn-secondary" href="ultrawell_explainer_mobile_720p.mp4?v=4" download="ULTRAWELL_3D_Explainer_Mobile_720p_V4.mp4">
-        📱 Download Mobile (720p MP4)
-      </a>
-      <a class="btn btn-secondary" href="https://github.com/jboony12/ultrawell-explainer-video/blob/main/CANINE_HIGH_PROTEIN_RESEARCH.md" target="_blank" rel="noopener">
-        📄 Peer-Reviewed Research Brief
-      </a>
-    </div>
+      <div class="player-card">
+        <video id="player-explainer" class="video-16x9" controls playsinline preload="metadata" poster="storyboard.png">
+          <source id="source-explainer" src="ultrawell_explainer_mobile_720p.mp4?v=4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="controls-bar">
+          <div class="quality-switch">
+            <span>Playback:</span>
+            <button class="q-btn active" id="btn-explainer-720" type="button" onclick="setQuality('explainer', '720')">720p Mobile (Fast)</button>
+            <button class="q-btn" id="btn-explainer-1080" type="button" onclick="setQuality('explainer', '1080')">1080p Full HD</button>
+          </div>
+          <div class="meta-pill">119 sec · V4 Studio Cut · Audio + Captions</div>
+        </div>
+      </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Zero Carb Requirement</h3>
-        <p>NRC (2006) &amp; AAFCO confirm dogs have no dietary requirement for carbohydrates. Across 5 breeds, dogs naturally self-select ~30% protein, 63% fat, and 7% carbs (Hewson-Hughes, 2013).</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="ultrawell_explainer_1080p.mp4?v=4" download="ULTRAWELL_3D_Explainer_1080p_V4.mp4">
+          ⬇ Download Full HD (1080p MP4)
+        </a>
+        <a class="btn btn-secondary" href="ultrawell_explainer_mobile_720p.mp4?v=4" download="ULTRAWELL_3D_Explainer_Mobile_720p_V4.mp4">
+          📱 Download Mobile (720p MP4)
+        </a>
       </div>
-      <div class="card">
-        <h3>Starch Gel vs. Natural Binders</h3>
-        <p>Traditional dry kibble uses 30–50% gelatinized starch—like gluten in bread dough—to hold pieces together. Ultra Well uses pork gelatin, egg protein, miscanthus grass, and pumpkin for &lt;10% net carbs.</p>
-      </div>
-      <div class="card">
-        <h3>Format &amp; Cost Stack-Up</h3>
-        <p>Matches air-dried and freeze-dried dry-matter protein &amp; low carbs (40% min protein, 26% fat, 600M CFU/lb probiotics) in shelf-stable scoop-and-serve kibble at ~$3.03/day.</p>
-      </div>
-    </div>
 
-    <div class="storyboard-section">
-      <h2>8-Scene Storyboard Preview</h2>
-      <a href="storyboard.png" target="_blank" rel="noopener">
-        <img src="storyboard.png" alt="ULTRAWELL 3D Explainer Video Storyboard" />
-      </a>
-    </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Zero Carb Requirement</h3>
+          <p>NRC (2006) &amp; AAFCO confirm dogs have no dietary requirement for carbohydrates. Across 5 breeds, dogs naturally self-select ~30% protein, 63% fat, and 7% carbs (Hewson-Hughes, 2013).</p>
+        </div>
+        <div class="card">
+          <h3>Starch Gel vs. Natural Binders</h3>
+          <p>Traditional dry kibble uses 30–50% gelatinized starch—like gluten in bread dough—to hold pieces together. Ultra Well uses pork gelatin, egg protein, miscanthus grass, and pumpkin for &lt;10% net carbs.</p>
+        </div>
+        <div class="card">
+          <h3>Format &amp; Cost Stack-Up</h3>
+          <p>Matches air-dried and freeze-dried dry-matter protein &amp; low carbs (40% min protein, 26% fat, 600M CFU/lb probiotics) in shelf-stable scoop-and-serve kibble at ~$3.03/day.</p>
+        </div>
+      </div>
+
+      <div class="storyboard-section">
+        <h3>8-Scene Storyboard Preview</h3>
+        <a href="storyboard.png" target="_blank" rel="noopener">
+          <img src="storyboard.png" alt="ULTRAWELL 3D Explainer Video Storyboard" />
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 30-Second Vertical Social Ad (9:16) -->
+    <section id="social-ad" class="hub-section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Paid Social · Reels / TikTok / Shorts</div>
+          <h2 class="section-title">30-Second Vertical Ad: Starch vs. Ultra Well</h2>
+        </div>
+        <span class="section-tag">31.7 sec · 9:16 Vertical</span>
+      </div>
+
+      <div class="social-split">
+        <div class="video-9x16-frame">
+          <video id="player-social" class="video-9x16" controls playsinline preload="metadata" src="ultrawell_social_starch_ad_9x16.mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+
+        <div class="social-copy">
+          <h3>Why Even "Grain-Free" Kibble Is Still ~40% Starch</h3>
+          <p>
+            Designed for mobile-first feeds with bold burned-in captions, studio voiceover, and the rotating 3D gold geometric dog. Explains the extrusion starch-gel secret warmly and clearly in 30 seconds.
+          </p>
+          <div class="stat-strip">
+            <span class="stat-chip">&lt;10% Net Carbs</span>
+            <span class="stat-chip">40% Min Protein (98% Animal)</span>
+            <span class="stat-chip">26% Min Fat</span>
+            <span class="stat-chip">~$3.03/day</span>
+          </div>
+          <ul class="bullet-list">
+            <li><span class="bullet-dot">01</span><span><strong>The Grain-Free Myth:</strong> Conventional and grain-free kibble both rely on 35–46% gelatinized starch (corn, peas, potatoes, or tapioca) like gluten in bread dough to bind pellets.</span></li>
+            <li><span class="bullet-dot">02</span><span><strong>4 Natural Binders:</strong> Ultra Well binds high-protein dry kibble with <strong>pork gelatin, dried egg protein, miscanthus grass, and pumpkin</strong>—locking in &lt;10% net carbs.</span></li>
+            <li><span class="bullet-dot">03</span><span><strong>Everyday Scoop &amp; Serve:</strong> Real Bacon or Real Chicken #1, shelf-stable convenience at <strong>~$3.03/day</strong> for a 50 lb dog, backed by 30+ years of Country Vet® expertise.</span></li>
+          </ul>
+          <a class="btn btn-primary" href="ultrawell_social_starch_ad_9x16.mp4" download="ULTRAWELL_Social_Starch_Ad_9x16.mp4">
+            ⬇ Download 9:16 Social Ad MP4 (3.4 MB)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Narrated Science Slideshow (16:9) -->
+    <section id="science-slideshow" class="hub-section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Narrated Research Presentation</div>
+          <h2 class="section-title">Canine Carb Science &amp; Natural Diet Tendencies</h2>
+        </div>
+        <span class="section-tag gold-tag">84.6 sec · 9 Animated Slides</span>
+      </div>
+
+      <div class="player-card">
+        <video id="player-science" class="video-16x9" controls playsinline preload="metadata">
+          <source id="source-science" src="ultrawell_science_slideshow_mobile_720p.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="controls-bar">
+          <div class="quality-switch">
+            <span>Playback:</span>
+            <button class="q-btn active" id="btn-science-720" type="button" onclick="setQuality('science', '720')">720p Mobile (Fast)</button>
+            <button class="q-btn" id="btn-science-1080" type="button" onclick="setQuality('science', '1080')">1080p Full HD</button>
+          </div>
+          <div class="meta-pill">84.6 sec · 9 Slides · Studio Voiceover + Citations</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="ultrawell_science_slideshow_1080p.mp4" download="ULTRAWELL_Science_Slideshow_1080p.mp4">
+          ⬇ Download Science Slideshow (1080p MP4)
+        </a>
+        <a class="btn btn-secondary" href="ultrawell_science_slideshow_mobile_720p.mp4" download="ULTRAWELL_Science_Slideshow_Mobile_720p.mp4">
+          📱 Download Mobile (720p MP4)
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Slide Deck & Deep-Dive Research -->
+    <section class="hub-section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Interactive &amp; Written Companion Assets</div>
+          <h2 class="section-title">Explore the Deck &amp; Full Citation Deep Dive</h2>
+        </div>
+      </div>
+
+      <div class="resource-grid">
+        <article id="science-deck" class="resource-card">
+          <div>
+            <div class="kicker">Self-Contained HTML5 Presentation</div>
+            <h3>Interactive Science Slide Deck</h3>
+            <p>
+              Step through all 9 visual science slides at your own pace on phone or desktop—featuring swipe, tap, and keyboard navigation, custom data charts, and full study citations.
+            </p>
+            <div class="stat-strip">
+              <span class="stat-chip">9 Slides</span>
+              <span class="stat-chip">Keyboard / Swipe / Tap</span>
+              <span class="stat-chip">Mobile &amp; Desktop</span>
+            </div>
+          </div>
+          <div class="resource-actions">
+            <a class="btn btn-primary" href="science-deck.html">
+              🖥️ Launch Interactive Slide Deck
+            </a>
+            <div class="sub-link">
+              Live URL: <a href="https://jboony12.github.io/ultrawell-explainer-video/science-deck.html" target="_blank" rel="noopener">science-deck.html</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="deep-dive" class="resource-card">
+          <div>
+            <div class="kicker">Publication-Ready Monograph · 14 References</div>
+            <h3>Canine Nutrition Deep-Dive Research</h3>
+            <p>
+              Comprehensive consumer &amp; veterinary-informed review covering NRC (2006), AAFCO, Hewson-Hughes (2013), Bierer &amp; Bui (2004), University of Guelph (2025), Kansas State extrusion science, the 25-brand carbohydrate audit, and daily cost math (~$3.03/day).
+            </p>
+            <div class="stat-strip">
+              <span class="stat-chip">6,400+ Words</span>
+              <span class="stat-chip">14 Verified Citations</span>
+              <span class="stat-chip">25-Brand Audit</span>
+            </div>
+          </div>
+          <div class="resource-actions">
+            <a class="btn btn-primary" href="https://github.com/jboony12/ultrawell-explainer-video/blob/main/ULTRAWELL_CANINE_NUTRITION_DEEP_DIVE.md" target="_blank" rel="noopener">
+              📖 Read Formatted on GitHub
+            </a>
+            <a class="btn btn-secondary" href="ULTRAWELL_CANINE_NUTRITION_DEEP_DIVE.md" download="ULTRAWELL_CANINE_NUTRITION_DEEP_DIVE.md">
+              ⬇ Download Markdown (.md)
+            </a>
+            <div class="sub-link">
+              Earlier brief: <a href="https://github.com/jboony12/ultrawell-explainer-video/blob/main/CANINE_HIGH_PROTEIN_RESEARCH.md" target="_blank" rel="noopener">CANINE_HIGH_PROTEIN_RESEARCH.md</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <footer>
-      Reference: <a href="https://www.ultrawellpets.com" target="_blank" rel="noopener">ultrawellpets.com</a> · Built with Remotion + Three.js
+      Reference: <a href="https://www.ultrawellpets.com" target="_blank" rel="noopener">ultrawellpets.com</a> · Country Vet® 30+ Years · Built with Remotion + Three.js
     </footer>
   </div>
 
   <script>
-    function setQuality(q) {
-      const video = document.getElementById('player');
-      const source = document.getElementById('videoSource');
+    const VIDEO_SOURCES = {
+      explainer: {
+        videoId: 'player-explainer',
+        sourceId: 'source-explainer',
+        btn720Id: 'btn-explainer-720',
+        btn1080Id: 'btn-explainer-1080',
+        src720: 'ultrawell_explainer_mobile_720p.mp4?v=4',
+        src1080: 'ultrawell_explainer_1080p.mp4?v=4'
+      },
+      science: {
+        videoId: 'player-science',
+        sourceId: 'source-science',
+        btn720Id: 'btn-science-720',
+        btn1080Id: 'btn-science-1080',
+        src720: 'ultrawell_science_slideshow_mobile_720p.mp4',
+        src1080: 'ultrawell_science_slideshow_1080p.mp4'
+      }
+    };
+
+    function setQuality(playerKey, q) {
+      const cfg = VIDEO_SOURCES[playerKey];
+      if (!cfg) return;
+      const video = document.getElementById(cfg.videoId);
+      const source = document.getElementById(cfg.sourceId);
       const currentTime = video.currentTime;
       const wasPlaying = !video.paused;
-      source.src = q === '1080' ? 'ultrawell_explainer_1080p.mp4?v=4' : 'ultrawell_explainer_mobile_720p.mp4?v=4';
-      document.getElementById('btn720').classList.toggle('active', q === '720');
-      document.getElementById('btn1080').classList.toggle('active', q === '1080');
+
+      source.src = q === '1080' ? cfg.src1080 : cfg.src720;
+      document.getElementById(cfg.btn720Id).classList.toggle('active', q === '720');
+      document.getElementById(cfg.btn1080Id).classList.toggle('active', q === '1080');
+
       video.load();
       video.addEventListener('loadedmetadata', function onLoaded() {
         video.currentTime = currentTime;
@@ -274,6 +668,18 @@
         video.removeEventListener('loadedmetadata', onLoaded);
       });
     }
+
+    document.addEventListener('play', function (event) {
+      const target = event.target;
+      if (target && target.tagName === 'VIDEO') {
+        const videos = document.querySelectorAll('video');
+        videos.forEach(function (v) {
+          if (v !== target && !v.paused) {
+            v.pause();
+          }
+        });
+      }
+    }, true);
   </script>
 </body>
 </html>
