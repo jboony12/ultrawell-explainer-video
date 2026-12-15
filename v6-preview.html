@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTRAWELL Pets — V6 Pre-Render Approval Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#051C2C; --panel:#102039; --gold:#dfb579; --cream:#F6F3EC; --muted:#9fb0c7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Urbanist', -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #0d2a42 0%, var(--navy) 65%);
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 32px 18px 64px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .badge {
+      display:inline-block; font-size:12px; font-weight:800; letter-spacing:0.14em;
+      text-transform:uppercase; color:var(--gold); border:1px solid rgba(223,181,121,0.4);
+      background:rgba(223,181,121,0.1); padding:6px 14px; border-radius:999px; margin-bottom:12px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 40px); font-weight:800; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:16px; line-height:1.5; margin-bottom:26px; max-width: 780px; }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--gold); margin: 28px 0 12px; }
+    .player-card {
+      background: var(--panel);
+      border: 1px solid rgba(223, 181, 121, 0.35);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 52px rgba(0,0,0,0.45);
+    }
+    video { display:block; width:100%; aspect-ratio:16/9; background:#020c14; }
+    .meta {
+      padding: 12px 18px; font-size: 14px; color: var(--muted);
+      background: rgba(5, 28, 44, 0.78); border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .still-card {
+      background: rgba(16, 32, 57, 0.85);
+      border: 1px solid rgba(223, 181, 121, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    }
+    .still-card img { display:block; width:100%; height:auto; }
+    .still-cap {
+      padding: 12px 18px; font-size: 15px; font-weight: 700; color: var(--cream);
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    }
+    .still-cap span { color: var(--gold); font-weight: 600; font-size: 13.5px; }
+    a.back { display:inline-block; margin-top:28px; color:var(--gold); text-decoration:none; font-weight:700; }
+    a.back:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">ULTRAWELL™ · V6 PRE-RENDER APPROVAL PREVIEW</div>
+    <h1>Signature 3D Dog + Option A (Sulafat) Preview</h1>
+    <p class="sub">
+      Review the 12-second motion &amp; voice clip and full-HD still previews of all 3 Signature Dog scenes below before we render the full 3-minute 1080p master.
+    </p>
+
+    <div class="section-title">1. Live 12-Second Motion &amp; Audio Preview (Scene 1 · 1080p)</div>
+    <div class="player-card">
+      <video controls playsinline preload="metadata" poster="v6_preview_scene1.png" src="v6_scene1_preview_1080p.mp4?v=1"></video>
+      <div class="meta">
+        Featuring: Your Signature 3D Turntable Dog (studio-keyed, zero white halo) · Option A Sulafat (Gemini 2.5 Pro TTS) · Felt-Piano Score · 2024 AAFCO Scrubbed Copy
+      </div>
+    </div>
+
+    <div class="section-title">2. Full-HD Still Previews (All 3 Signature Dog Scenes)</div>
+    <div class="grid">
+      <div class="still-card">
+        <a href="v6_preview_scene1.png" target="_blank" rel="noopener"><img src="v6_preview_scene1.png" alt="Scene 1 Signature Dog Preview" /></a>
+        <div class="still-cap">Scene 1 — Opening Hook &amp; 3D Rings <span>495×495px · 24fps-matched 360° orbit</span></div>
+      </div>
+      <div class="still-card">
+        <a href="v6_preview_scene4.png" target="_blank" rel="noopener"><img src="v6_preview_scene4.png" alt="Scene 4 Signature Dog Preview" /></a>
+        <div class="still-cap">Scene 4 — Guaranteed Analysis &amp; Adult Maintenance <span>365×365px · Centered inside octagonal rings</span></div>
+      </div>
+      <div class="still-card">
+        <a href="v6_preview_scene8.png" target="_blank" rel="noopener"><img src="v6_preview_scene8.png" alt="Scene 8 CTA Signature Dog Preview" /></a>
+        <div class="still-cap">Scene 8 — Final CTA &amp; Bag Lineup <span>315×315px · Matches Bacon &amp; Chicken bag artwork</span></div>
+      </div>
+    </div>
+
+    <a class="back" href="./">← Back to ULTRAWELL Media Hub</a>
+  </div>
+</body>
+</html>
