@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTRAWELL™ — Interactive Kibble Exploder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #03111c;
+      --navy-900: #051c2c;
+      --navy-850: #08253a;
+      --navy-800: #0c314b;
+      --gold-300: #f3dc97;
+      --gold-400: #e5c365;
+      --gold-500: #d4af37;
+      --gold-600: #b08a1f;
+      --cream-50: #fdfbf7;
+      --cream-100: #f6f1e6;
+      --cream-200: #e6dcc7;
+      --ink-muted: #9fb4c7;
+      --accent: #a3452c;
+      --accent-soft: rgba(163, 69, 44, 0.24);
+      --accent-glow: rgba(196, 86, 56, 0.45);
+      --accent-text: #ff9c82;
+      --font-sans: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body[data-recipe="chicken"] {
+      --accent: #c4881d;
+      --accent-soft: rgba(196, 136, 29, 0.24);
+      --accent-glow: rgba(224, 168, 56, 0.44);
+      --accent-text: #f8d47c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: radial-gradient(circle at 50% 0%, #09273d 0%, #051c2c 52%, #03101a 100%);
+      color: var(--cream-50);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    .uw-shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 20px 30px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .uw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .uw-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .uw-logo {
+      height: 30px;
+      width: auto;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .uw-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .uw-title-group .uw-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      line-height: 1.2;
+    }
+
+    .uw-title-group h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cream-50);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    /* Recipe Switcher */
+    .uw-switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .uw-switcher {
+      display: inline-flex;
+      background: rgba(3, 17, 28, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .uw-recipe-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .uw-recipe-btn:hover {
+      color: var(--cream-50);
+    }
+
+    .uw-recipe-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .uw-recipe-btn[data-recipe="bacon"] .dot { background: #c75336; }
+    .uw-recipe-btn[data-recipe="chicken"] .dot { background: #dda02c; }
+
+    .uw-recipe-btn .kcal {
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .uw-recipe-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #000) 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .uw-recipe-btn.active .dot {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
+    .uw-bag-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px 4px 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 12px;
+    }
+
+    .uw-bag-chip img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .uw-bag-chip:hover img {
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .uw-bag-chip-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .uw-bag-chip-meta span:first-child {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+
+    .uw-bag-chip-meta span:last-child {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cream-100);
+    }
+
+    /* ---------- STAGE ---------- */
+    .uw-stage-card {
+      position: relative;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(212, 175, 55, 0.09) 0%, rgba(12, 49, 75, 0.38) 42%, rgba(3, 16, 26, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .uw-stage {
+      position: relative;
+      width: 100%;
+      height: 585px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* Ambient telemetry pills in corners */
+    .uw-corner-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .uw-corner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(4, 21, 34, 0.76);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      backdrop-filter: blur(8px);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cream-200);
+      white-space: nowrap;
+    }
+
+    .uw-corner-badge strong { color: var(--gold-300); font-weight: 700; }
+
+    /* Background Canvas + SVG Reticle / Leaders */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .uw-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .reticle-ring {
+      fill: none;
+      stroke: rgba(212, 175, 55, 0.13);
+      stroke-width: 1;
+    }
+
+    .reticle-dashed {
+      fill: none;
+      stroke: rgba(212, 175, 55, 0.2);
+      stroke-width: 1;
+      stroke-dasharray: 4 7;
+      transform-origin: 50% 44%;
+      animation: slowSpin 52s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .leader-line {
+      fill: none;
+      stroke: rgba(212, 175, 55, 0.42);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+
+    .leader-line.active {
+      stroke: var(--gold-300);
+      stroke-width: 2.3;
+      filter: drop-shadow(0 0 6px rgba(243, 220, 151, 0.65));
+    }
+
+    .leader-line.dimmed {
+      opacity: 0.22;
+    }
+
+    .leader-dot {
+      fill: var(--gold-400);
+      transition: r 0.2s ease, opacity 0.25s ease;
+    }
+
+    /* ---------- CENTER KIBBLE ---------- */
+    .uw-kibble-hub {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 256px;
+      height: 256px;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+
+    .uw-kibble-aura {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(212, 175, 55, 0.18) 42%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .uw-pulse-ring {
+      position: absolute;
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      pointer-events: none;
+      animation: kibblePulse 2.6s ease-out infinite;
+    }
+
+    @keyframes kibblePulse {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      75% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+
+    .uw-kibble-img {
+      position: absolute;
+      max-width: 235px;
+      max-height: 235px;
+      width: auto;
+      height: auto;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.68));
+    }
+
+    #kibbleCracked {
+      max-width: 262px;
+      max-height: 225px;
+      opacity: 0;
+    }
+
+    .uw-kibble-cta-pill {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 28, 44, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-300);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .uw-kibble-hub:hover #kibbleHero {
+      filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.72)) brightness(1.04);
+    }
+
+    /* ---------- FLOATING INGREDIENT NODES ---------- */
+    .uw-node {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      z-index: 4;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+      outline: none;
+      transition: filter 0.25s ease;
+    }
+
+    .uw-node.interactive {
+      pointer-events: auto;
+    }
+
+    .uw-node-visual {
+      position: relative;
+      width: 138px;
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .uw-node[data-id="protein"] .uw-node-visual {
+      width: 156px;
+      height: 126px;
+    }
+
+    .uw-node-halo {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.04) 55%, transparent 75%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      opacity: 0.65;
+      transition: all 0.28s ease;
+      pointer-events: none;
+    }
+
+    .uw-node[data-id="protein"] .uw-node-halo {
+      background: radial-gradient(circle, var(--accent-soft) 0%, rgba(212, 175, 55, 0.08) 55%, transparent 75%);
+      border-color: color-mix(in srgb, var(--accent) 55%, rgba(212, 175, 55, 0.3));
+    }
+
+    .uw-node img {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.62));
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+
+    .uw-node-label {
+      margin-top: 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(4, 21, 34, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: all 0.25s ease;
+      max-width: 218px;
+    }
+
+    .uw-node-rank {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 1px;
+    }
+
+    .uw-node[data-id="protein"] .uw-node-rank {
+      color: var(--accent-text);
+    }
+
+    .uw-node-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream-50);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .uw-node:hover .uw-node-visual,
+    .uw-node.selected .uw-node-visual {
+      transform: scale(1.09) translateY(-3px);
+    }
+
+    .uw-node:hover .uw-node-halo,
+    .uw-node.selected .uw-node-halo {
+      transform: scale(1.12);
+      opacity: 1;
+      border-color: var(--gold-300);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.32);
+    }
+
+    .uw-node.selected .uw-node-label,
+    .uw-node:hover .uw-node-label {
+      background: rgba(9, 39, 61, 0.96);
+      border-color: var(--gold-300);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(243, 220, 151, 0.25);
+    }
+
+    .uw-node.dimmed {
+      filter: saturate(0.72) brightness(0.76);
+    }
+
+    /* ---------- STAGE CONTROLS BAR ---------- */
+    .uw-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: rgba(3, 15, 25, 0.88);
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .uw-btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #051c2c;
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 100%);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .uw-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.44);
+      filter: brightness(1.05);
+    }
+
+    .uw-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .uw-slider-group {
+      flex: 1;
+      min-width: 210px;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .uw-slider-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .uw-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-500) 0%, var(--gold-500) var(--pct, 0%), rgba(255, 255, 255, 0.14) var(--pct, 0%));
+      outline: none;
+      cursor: pointer;
+    }
+
+    .uw-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      border: 2.5px solid #051c2c;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5), 0 3px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+
+    .uw-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    .uw-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      border: 2.5px solid #051c2c;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
+    }
+
+    .uw-slider-pct {
+      width: 38px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-300);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .uw-btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream-100);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .uw-btn-ghost:hover {
+      border-color: var(--gold-400);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .uw-btn-ghost.active {
+      border-color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-300);
+    }
+
+    .tour-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
+    .uw-btn-ghost.active .tour-dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* ---------- INSPECTOR DETAIL PANEL ---------- */
+    .uw-inspector {
+      margin-top: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(10, 39, 61, 0.72) 0%, rgba(4, 21, 34, 0.92) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .uw-insp-thumb {
+      width: 112px;
+      height: 102px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(3, 17, 28, 0.92) 82%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .uw-insp-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+    }
+
+    .uw-insp-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 3px;
+    }
+
+    .uw-insp-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream-50);
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+
+    .uw-insp-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cfe0ee;
+      margin-bottom: 10px;
+    }
+
+    .uw-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .uw-ing-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.11);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--gold-300);
+    }
+
+    .uw-ing-chip.accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 65%, #fff 15%);
+      color: #fff;
+    }
+
+    .uw-insp-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .uw-step-counter {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .uw-nav-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .uw-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(5, 28, 44, 0.8);
+      color: var(--cream-50);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .uw-icon-btn:hover {
+      border-color: var(--gold-300);
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-300);
+    }
+
+    /* Quick ingredient tabs for mobile & fast jump */
+    .uw-quick-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .uw-qtab {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      background: rgba(4, 21, 34, 0.72);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .uw-qtab:hover {
+      color: var(--cream-50);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .uw-qtab.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-300);
+      color: var(--gold-300);
+    }
+
+    /* ---------- GUARANTEED ANALYSIS STRIP ---------- */
+    .uw-metrics {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .uw-metric {
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: rgba(4, 21, 34, 0.76);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      text-align: center;
+    }
+
+    .uw-metric-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold-300);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .uw-metric.highlight .uw-metric-val {
+      color: var(--accent-text);
+    }
+
+    .uw-metric-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cream-100);
+      margin-top: 3px;
+    }
+
+    .uw-metric-sub {
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ---------- VERBATIM BAG INGREDIENT PANEL ---------- */
+    .uw-panel-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      background: rgba(3, 15, 25, 0.84);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      overflow: hidden;
+    }
+
+    .uw-panel-head {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--cream-100);
+      font-family: inherit;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .uw-panel-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .uw-panel-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+
+    .uw-panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream-50);
+    }
+
+    .uw-panel-chevron {
+      color: var(--gold-400);
+      transition: transform 0.25s ease;
+    }
+
+    .uw-panel-box.open .uw-panel-chevron {
+      transform: rotate(180deg);
+    }
+
+    .uw-panel-body {
+      padding: 0 18px 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      display: none;
+    }
+
+    .uw-panel-box.open .uw-panel-body {
+      display: block;
+    }
+
+    .uw-verbatim {
+      padding-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #b7cadb;
+    }
+
+    .uw-verbatim .v-seg {
+      transition: all 0.25s ease;
+      border-radius: 5px;
+      padding: 1px 3px;
+      cursor: pointer;
+    }
+
+    .uw-verbatim .v-seg:hover {
+      color: var(--cream-50);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .uw-verbatim .v-seg.lit {
+      background: rgba(212, 175, 55, 0.24);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(243, 220, 151, 0.45);
+    }
+
+    .uw-aafco-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: #829bb1;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      .uw-stage { height: 500px; }
+      .uw-node-visual { width: 106px; height: 92px; }
+      .uw-node[data-id="protein"] .uw-node-visual { width: 120px; height: 100px; }
+      .uw-node-label { padding: 5px 9px; max-width: 165px; }
+      .uw-node-name { font-size: 10.5px; white-space: normal; }
+      .uw-kibble-img { max-width: 184px; max-height: 184px; }
+      #kibbleCracked { max-width: 210px; max-height: 180px; }
+      .uw-metrics { grid-template-columns: repeat(3, 1fr); }
+      .uw-bag-chip { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .uw-shell { padding: 14px 12px 24px; }
+      .uw-header { gap: 10px; }
+      .uw-divider, .uw-title-group { display: none; }
+      .uw-stage { height: 470px; }
+      .uw-corner-bar { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      .uw-corner-badge { font-size: 8.5px; padding: 4px 8px; letter-spacing: 0.05em; }
+      .uw-corner-badge .hide-sm { display: none; }
+      .uw-node-visual { width: 82px; height: 74px; }
+      .uw-node[data-id="protein"] .uw-node-visual { width: 92px; height: 80px; }
+      .uw-node-halo { width: 78px; height: 78px; }
+      .uw-node-label { padding: 4px 7px; max-width: 126px; border-radius: 9px; }
+      .uw-node-rank { font-size: 7.5px; letter-spacing: 0.08em; }
+      .uw-node-name { font-size: 9.5px; }
+      .uw-kibble-img { max-width: 146px; max-height: 146px; }
+      #kibbleCracked { max-width: 164px; max-height: 138px; }
+      .uw-inspector {
+        grid-template-columns: 76px 1fr;
+        padding: 14px;
+        gap: 12px;
+      }
+      .uw-insp-thumb { width: 76px; height: 76px; padding: 6px; }
+      .uw-insp-nav {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .uw-metrics { grid-template-columns: repeat(2, 1fr); }
+      .uw-controls { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body data-recipe="bacon">
+  <div class="uw-shell">
+    <!-- HEADER -->
+    <header class="uw-header">
+      <div class="uw-brand">
+        <img id="brandLogo" class="uw-logo" alt="ULTRAWELL" />
+        <div class="uw-divider"></div>
+        <div class="uw-title-group">
+          <div class="uw-eyebrow">Interactive Kibble Anatomy</div>
+          <h1>Inside Every ULTRAWELL™ Piece</h1>
+        </div>
+      </div>
+
+      <div class="uw-switcher-wrap">
+        <div class="uw-switcher" role="tablist" aria-label="Select ULTRAWELL Recipe">
+          <button class="uw-recipe-btn active" id="btnBacon" data-recipe="bacon" role="tab" aria-selected="true">
+            <span class="dot"></span>
+            <span>Bacon Recipe</span>
+            <span class="kcal">470 kcal†</span>
+          </button>
+          <button class="uw-recipe-btn" id="btnChicken" data-recipe="chicken" role="tab" aria-selected="false">
+            <span class="dot"></span>
+            <span>Chicken Recipe</span>
+            <span class="kcal">475 kcal†</span>
+          </button>
+        </div>
+
+        <div class="uw-bag-chip" id="bagChip">
+          <img id="bagThumb" alt="ULTRAWELL Bag" />
+          <div class="uw-bag-chip-meta">
+            <span>Adult Maintenance</span>
+            <span id="bagLabel">Bacon Recipe</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE STAGE CARD -->
+    <section class="uw-stage-card" aria-label="Interactive Kibble Exploder">
+      <div class="uw-stage" id="stage">
+        <div class="uw-corner-bar">
+          <div class="uw-corner-badge"><strong>98%</strong><span>Animal<span class="hide-sm">-Sourced</span> Protein</span></div>
+          <div class="uw-corner-badge"><strong>&lt;10%</strong><span>Est.<span class="hide-sm"> Digestible</span> Carbs†</span></div>
+        </div>
+
+        <canvas id="fxCanvas"></canvas>
+
+        <svg class="uw-svg-layer" id="svgLayer" viewBox="0 0 1000 585" preserveAspectRatio="none">
+          <circle class="reticle-ring" cx="500" cy="257" r="142"></circle>
+          <circle class="reticle-dashed" cx="500" cy="257" r="222"></circle>
+          <circle class="reticle-ring" cx="500" cy="257" r="320" opacity="0.5"></circle>
+          <g id="leaderGroup"></g>
+        </svg>
+
+        <!-- CENTER REALISTIC KIBBLE -->
+        <div class="uw-kibble-hub" id="kibbleHub" role="button" tabindex="0" aria-label="Click to explode or reassemble kibble">
+          <div class="uw-kibble-aura" id="kibbleAura"></div>
+          <div class="uw-pulse-ring" id="pulseRing"></div>
+          <img id="kibbleHero" class="uw-kibble-img" alt="Realistic ULTRAWELL baked kibble nugget" />
+          <img id="kibbleCracked" class="uw-kibble-img" alt="Cracked open ULTRAWELL kibble cross-section" />
+          <div class="uw-kibble-cta-pill" id="kibbleHint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            <span>Click Kibble to Explode</span>
+          </div>
+        </div>
+
+        <!-- 5 FLOATING PHOTOREALISTIC INGREDIENT NODES (Populated via JS) -->
+        <div id="nodesLayer"></div>
+      </div>
+
+      <!-- STAGE CONTROLS -->
+      <div class="uw-controls">
+        <button class="uw-btn-primary" id="explodeBtn">
+          <svg id="explodeBtnIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span id="explodeBtnText">Explode Kibble</span>
+        </button>
+
+        <div class="uw-slider-group">
+          <span class="uw-slider-label">Explode</span>
+          <input type="range" min="0" max="100" value="0" id="explodeSlider" class="uw-slider" aria-label="Explode progress" />
+          <span class="uw-slider-pct" id="sliderPct">0%</span>
+        </div>
+
+        <button class="uw-btn-ghost" id="tourBtn" title="Automatically cycle through all ingredient stations">
+          <span class="tour-dot"></span>
+          <span>Auto-Tour</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUICK JUMP INGREDIENT PILLS -->
+    <div class="uw-quick-tabs" id="quickTabs" role="navigation" aria-label="Ingredient stations"></div>
+
+    <!-- INGREDIENT DEEP-DIVE INSPECTOR -->
+    <section class="uw-inspector" id="inspector" aria-live="polite">
+      <div class="uw-insp-thumb">
+        <img id="inspImg" alt="" />
+      </div>
+      <div>
+        <div class="uw-insp-eyebrow" id="inspEyebrow"></div>
+        <h2 class="uw-insp-title" id="inspTitle"></h2>
+        <p class="uw-insp-desc" id="inspDesc"></p>
+        <div class="uw-chip-row" id="inspChips"></div>
+      </div>
+      <div class="uw-insp-nav">
+        <span class="uw-step-counter" id="stepCounter">Overview</span>
+        <div class="uw-nav-arrows">
+          <button class="uw-icon-btn" id="prevBtn" aria-label="Previous ingredient">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="uw-icon-btn" id="nextBtn" aria-label="Next ingredient">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEED ANALYSIS STRIP -->
+    <section class="uw-metrics" aria-label="Guaranteed Analysis">
+      <div class="uw-metric highlight">
+        <div class="uw-metric-val">40% Min</div>
+        <div class="uw-metric-lbl">Crude Protein</div>
+        <div class="uw-metric-sub">98% from animal sources</div>
+      </div>
+      <div class="uw-metric">
+        <div class="uw-metric-val">26% Min</div>
+        <div class="uw-metric-lbl">Crude Fat</div>
+        <div class="uw-metric-sub">Tocopherol-preserved</div>
+      </div>
+      <div class="uw-metric">
+        <div class="uw-metric-val">9% Max</div>
+        <div class="uw-metric-lbl">Crude Fiber</div>
+        <div class="uw-metric-sub">Miscanthus &amp; pumpkin</div>
+      </div>
+      <div class="uw-metric">
+        <div class="uw-metric-val">&lt;10%</div>
+        <div class="uw-metric-lbl">Est. Digestible Carbs†</div>
+        <div class="uw-metric-sub">No starch binders</div>
+      </div>
+      <div class="uw-metric">
+        <div class="uw-metric-val" id="metricKcal">470</div>
+        <div class="uw-metric-lbl">kcal / cup†</div>
+        <div class="uw-metric-sub" id="metricKcalSub">Bacon Recipe</div>
+      </div>
+    </section>
+
+    <!-- VERBATIM BAG INGREDIENT PANEL + AAFCO COMPLIANCE FOOTER -->
+    <section class="uw-panel-box open" id="panelBox">
+      <button class="uw-panel-head" id="panelToggle" aria-expanded="true">
+        <div class="uw-panel-head-left">
+          <span class="uw-panel-badge" id="panelBadge">Bacon Recipe</span>
+          <span class="uw-panel-title">Official Bag Ingredient Panel — Click any ingredient to spotlight</span>
+        </div>
+        <svg class="uw-panel-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="uw-panel-body">
+        <p class="uw-verbatim" id="verbatimPanel"></p>
+        <p class="uw-aafco-foot">
+          <strong>AAFCO Nutritional Adequacy Statement:</strong> ULTRAWELL™ is formulated to meet the nutritional levels established by the AAFCO Dog Food Nutrient Profiles for maintenance.
+          †Calculated values; estimated digestible carbohydrates by difference (as-fed NFE ~8.0%).
+          *Total microorganisms (six dried probiotic fermentation products, 600M CFU/lb min): a source of live, naturally occurring microorganisms; not recognized as an essential nutrient by the AAFCO Dog Food Nutrient Profiles.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ASSETS = {"kibble_hero": "./kibble-assets/kibble_hero.webp", "kibble_cracked": "./kibble-assets/kibble_cracked.webp", "ing_bacon": "./kibble-assets/ing_bacon.webp", "ing_chicken": "./kibble-assets/ing_chicken.webp", "ing_egg": "./kibble-assets/ing_egg.webp", "ing_miscanthus": "./kibble-assets/ing_miscanthus.webp", "ing_pumpkin": "./kibble-assets/ing_pumpkin.webp", "ing_nutrients": "./kibble-assets/ing_nutrients.webp", "bacon_bag": "./kibble-assets/bacon_bag.webp", "chicken_bag": "./kibble-assets/chicken_bag.webp", "logo": "./kibble-assets/logo.webp"};
+
+    const RECIPES = {
+      bacon: {
+        name: "Bacon Recipe",
+        kcal: "470",
+        bag: "bacon_bag",
+        tagline: "Bacon is the first ingredient, followed by bacon fat. Built for the dog who inhales the bowl — 98% of the protein comes from animal sources, with pumpkin and miscanthus grass carrying the functional fiber.",
+        stations: [
+          {
+            id: "protein",
+            rank: "#1 & #2 Ingredients",
+            shortName: "Bacon & Bacon Fat",
+            title: "Real Bacon & Tocopherol-Preserved Bacon Fat",
+            img: "ing_bacon",
+            pos: { x: 0.175, y: 0.275 },
+            mobilePos: { x: 0.22, y: 0.23 },
+            desc: "Bacon is the #1 ingredient by weight, followed immediately by bacon fat preserved with mixed tocopherols. Together they anchor ULTRAWELL's 40% minimum crude protein (98% animal-sourced) and 26% minimum fat.",
+            chips: ["Bacon", "Bacon Fat (preserved with mixed tocopherols)"]
+          },
+          {
+            id: "binders",
+            rank: "#4–#6 Binders",
+            shortName: "Egg & Pork Gelatin",
+            title: "Purposeful Animal-Protein Binding Matrix",
+            img: "ing_egg",
+            pos: { x: 0.825, y: 0.275 },
+            mobilePos: { x: 0.78, y: 0.23 },
+            desc: "Traditional kibble relies on 30–50% starchy carbs to hold pieces together during manufacturing. ULTRAWELL uses dried egg product, pork gelatin, and dried egg protein concentrate as purposeful protein binders — keeping estimated digestible carbs under 10%†.",
+            chips: ["Dried Egg Product", "Pork Gelatin", "Dried Egg Protein Concentrate"]
+          },
+          {
+            id: "miscanthus",
+            rank: "#3 · Functional Fiber",
+            shortName: "Miscanthus Grass",
+            title: "Sun-Cured Ground Miscanthus Grass",
+            img: "ing_miscanthus",
+            pos: { x: 0.135, y: 0.67 },
+            mobilePos: { x: 0.18, y: 0.61 },
+            desc: "A clean, non-starch insoluble plant fiber harvested and sun-cured without grain fillers. Supports crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
+            chips: ["Sun-cured Ground Miscanthus Grass"]
+          },
+          {
+            id: "nutrients",
+            rank: "Joint, Minerals & DFM*",
+            shortName: "Joint, Minerals & 600M CFU*",
+            title: "Chelated Minerals, Joint Nutrients & Live Microorganisms*",
+            img: "ing_nutrients",
+            pos: { x: 0.865, y: 0.67 },
+            mobilePos: { x: 0.82, y: 0.61 },
+            desc: "Includes glucosamine hydrochloride, chondroitin sulfate, chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
+            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+          },
+          {
+            id: "pumpkin",
+            rank: "Whole-Food Fiber & Minerals",
+            shortName: "Pumpkin & Finishers",
+            title: "Pumpkin & Balanced Mineral Finishers",
+            img: "ing_pumpkin",
+            pos: { x: 0.50, y: 0.835 },
+            mobilePos: { x: 0.50, y: 0.845 },
+            desc: "Whole pumpkin pairs with miscanthus grass for balanced soluble and insoluble fiber, complemented by dicalcium phosphate, calcium carbonate, potassium chloride, and dried vinegar for mineral balance and freshness.",
+            chips: ["Pumpkin", "Dicalcium Phosphate", "Dried Vinegar", "Calcium Carbonate", "Potassium Chloride"]
+          }
+        ],
+        verbatimSegments: [
+          { id: "protein", text: "Bacon, Bacon Fat (preserved with mixed tocopherols)" },
+          { id: "miscanthus", text: "Sun-cured Ground Miscanthus Grass" },
+          { id: "binders", text: "Dried Egg Product, Pork Gelatin, Dried Egg Protein Concentrate" },
+          { id: "pumpkin", text: "Dicalcium Phosphate, Dried Vinegar, Pumpkin, Calcium Carbonate, Potassium Chloride" },
+          { id: "nutrients", text: "Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
+        ]
+      },
+      chicken: {
+        name: "Chicken Recipe",
+        kcal: "475",
+        bag: "chicken_bag",
+        tagline: "Chicken is the first ingredient, followed by chicken fat. A clean, familiar protein for everyday feeding — 98% of the protein comes from animal sources, with pumpkin and miscanthus grass carrying the functional fiber.",
+        stations: [
+          {
+            id: "protein",
+            rank: "#1 & #2 Ingredients",
+            shortName: "Chicken & Chicken Fat",
+            title: "Real Chicken & Tocopherol-Preserved Chicken Fat",
+            img: "ing_chicken",
+            pos: { x: 0.175, y: 0.275 },
+            mobilePos: { x: 0.22, y: 0.23 },
+            desc: "Chicken is the #1 ingredient by weight, followed by chicken fat preserved with mixed tocopherols. Delivers clean, everyday animal nutrition at 40% minimum crude protein (98% animal-sourced) and 475 kcal per cup†.",
+            chips: ["Chicken", "Chicken Fat (preserved with mixed tocopherols)"]
+          },
+          {
+            id: "binders",
+            rank: "#4–#6 Binders",
+            shortName: "Egg & Pork Gelatin",
+            title: "Purposeful Animal-Protein Binding Matrix",
+            img: "ing_egg",
+            pos: { x: 0.825, y: 0.275 },
+            mobilePos: { x: 0.78, y: 0.23 },
+            desc: "Replaces traditional grain, potato, and legume starch binders with dried egg product, pork gelatin, and dried egg protein concentrate — binding every crunchy kibble while keeping estimated digestible carbs under 10%†.",
+            chips: ["Dried Egg Product", "Pork Gelatin", "Dried Egg Protein Concentrate"]
+          },
+          {
+            id: "miscanthus",
+            rank: "#3 · Functional Fiber",
+            shortName: "Miscanthus Grass",
+            title: "Sun-Cured Ground Miscanthus Grass",
+            img: "ing_miscanthus",
+            pos: { x: 0.135, y: 0.67 },
+            mobilePos: { x: 0.18, y: 0.61 },
+            desc: "A clean, non-starch insoluble plant fiber harvested and sun-cured without grain fillers. Supports crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
+            chips: ["Sun-cured Ground Miscanthus Grass"]
+          },
+          {
+            id: "nutrients",
+            rank: "Joint, Minerals & DFM*",
+            shortName: "Joint, Minerals & 600M CFU*",
+            title: "Chelated Minerals, Joint Nutrients & Live Microorganisms*",
+            img: "ing_nutrients",
+            pos: { x: 0.865, y: 0.67 },
+            mobilePos: { x: 0.82, y: 0.61 },
+            desc: "Includes glucosamine hydrochloride, chondroitin sulfate, chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
+            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+          },
+          {
+            id: "pumpkin",
+            rank: "Whole-Food Fiber & Finishers",
+            shortName: "Pumpkin & Finishers",
+            title: "Pumpkin, Electrolytes & Savory Finishers",
+            img: "ing_pumpkin",
+            pos: { x: 0.50, y: 0.835 },
+            mobilePos: { x: 0.50, y: 0.845 },
+            desc: "Whole pumpkin pairs with miscanthus grass for balanced soluble and insoluble fiber, rounded out with dried vinegar, natural flavors, potassium chloride, and salt for electrolyte balance and palatability.",
+            chips: ["Pumpkin", "Dried Vinegar", "Natural Flavors", "Potassium Chloride", "Salt"]
+          }
+        ],
+        verbatimSegments: [
+          { id: "protein", text: "Chicken, Chicken Fat (preserved with mixed tocopherols)" },
+          { id: "miscanthus", text: "Sun-cured Ground Miscanthus Grass" },
+          { id: "binders", text: "Dried Egg Product, Pork Gelatin, Dried Egg Protein Concentrate" },
+          { id: "pumpkin", text: "Dried Vinegar, Natural Flavors, Pumpkin, Potassium Chloride, Salt" },
+          { id: "nutrients", text: "Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
+        ]
+      }
+    };
+
+    // ---------- STATE ----------
+    let currentRecipeKey = "bacon";
+    let progress = 0;           // 0 = intact, 1 = fully exploded
+    let targetProgress = 0;
+    let velocity = 0;
+    let isDraggingSlider = false;
+    let selectedId = null;      // null = recipe overview, or station id
+    let tourActive = false;
+    let tourTimer = null;
+    let mouseOffset = { x: 0, y: 0 };
+    let startTime = performance.now();
+
+    // DOM refs
+    const stageEl = document.getElementById("stage");
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    const svgLayer = document.getElementById("svgLayer");
+    const leaderGroup = document.getElementById("leaderGroup");
+    const nodesLayer = document.getElementById("nodesLayer");
+    const kibbleHub = document.getElementById("kibbleHub");
+    const kibbleHero = document.getElementById("kibbleHero");
+    const kibbleCracked = document.getElementById("kibbleCracked");
+    const kibbleAura = document.getElementById("kibbleAura");
+    const pulseRing = document.getElementById("pulseRing");
+    const kibbleHint = document.getElementById("kibbleHint");
+    const explodeBtn = document.getElementById("explodeBtn");
+    const explodeBtnText = document.getElementById("explodeBtnText");
+    const explodeSlider = document.getElementById("explodeSlider");
+    const sliderPct = document.getElementById("sliderPct");
+    const tourBtn = document.getElementById("tourBtn");
+    const quickTabs = document.getElementById("quickTabs");
+    const verbatimPanel = document.getElementById("verbatimPanel");
+
+    // Static assets
+    document.getElementById("brandLogo").src = ASSETS.logo;
+    kibbleHero.src = ASSETS.kibble_hero;
+    kibbleCracked.src = ASSETS.kibble_cracked;
+
+    // ---------- PARTICLES & CRUMBS (Deterministic organic seed) ----------
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const rng = mulberry32(42077);
+    const CRUMB_COLORS = ["#6b4423", "#8c5a2b", "#4e3017", "#a67139", "#7c4f26", "#3d2411"];
+
+    // 44 realistic baked-kibble crumbs that burst radially from the crack seam
+    const crumbs = Array.from({ length: 44 }, (_, i) => {
+      const angle = (i / 44) * Math.PI * 2 + (rng() - 0.5) * 0.35;
+      const dist = 70 + rng() * 195;
+      const size = 2.6 + rng() * 5.8;
+      const verts = Array.from({ length: 6 }, (_, v) => {
+        const va = (v / 6) * Math.PI * 2;
+        const vr = size * (0.62 + rng() * 0.45);
+        return { x: Math.cos(va) * vr, y: Math.sin(va) * vr };
+      });
+      return {
+        angle,
+        dist,
+        spin: (rng() - 0.5) * 6.5,
+        rot0: rng() * Math.PI * 2,
+        color: CRUMB_COLORS[Math.floor(rng() * CRUMB_COLORS.length)],
+        delay: rng() * 0.18,
+        driftPhase: rng() * Math.PI * 2,
+        verts
+      };
+    });
+
+    // 32 ambient golden dust motes
+    const motes = Array.from({ length: 32 }, () => ({
+      x: rng(),
+      y: rng(),
+      r: 0.9 + rng() * 2.1,
+      speed: 0.008 + rng() * 0.018,
+      phase: rng() * Math.PI * 2,
+      alpha: 0.14 + rng() * 0.32
+    }));
+
+    let nodeEls = {};
+    let leaderEls = {};
+
+    function resizeCanvas() {
+      const rect = stageEl.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      svgLayer.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+      const cx = rect.width * 0.5;
+      const cy = rect.height * 0.44;
+      const rings = svgLayer.querySelectorAll("circle");
+      const scale = Math.min(rect.width, rect.height) / 585;
+      if (rings.length >= 3) {
+        rings[0].setAttribute("cx", cx); rings[0].setAttribute("cy", cy); rings[0].setAttribute("r", 136 * scale);
+        rings[1].setAttribute("cx", cx); rings[1].setAttribute("cy", cy); rings[1].setAttribute("r", 216 * scale);
+        rings[2].setAttribute("cx", cx); rings[2].setAttribute("cy", cy); rings[2].setAttribute("r", 312 * scale);
+      }
+    }
+
+    function buildRecipeDOM() {
+      const rec = RECIPES[currentRecipeKey];
+      document.body.setAttribute("data-recipe", currentRecipeKey);
+
+      document.getElementById("btnBacon").classList.toggle("active", currentRecipeKey === "bacon");
+      document.getElementById("btnChicken").classList.toggle("active", currentRecipeKey === "chicken");
+      document.getElementById("btnBacon").setAttribute("aria-selected", currentRecipeKey === "bacon");
+      document.getElementById("btnChicken").setAttribute("aria-selected", currentRecipeKey === "chicken");
+
+      document.getElementById("bagThumb").src = ASSETS[rec.bag];
+      document.getElementById("bagLabel").textContent = rec.name;
+      document.getElementById("metricKcal").textContent = rec.kcal;
+      document.getElementById("metricKcalSub").textContent = rec.name;
+      document.getElementById("panelBadge").textContent = rec.name;
+
+      // Build floating ingredient nodes & SVG leaders
+      nodesLayer.innerHTML = "";
+      leaderGroup.innerHTML = "";
+      nodeEls = {};
+      leaderEls = {};
+
+      rec.stations.forEach((st, idx) => {
+        // Node DOM
+        const el = document.createElement("div");
+        el.className = "uw-node";
+        el.dataset.id = st.id;
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-label", `${st.shortName}: ${st.rank}`);
+        el.innerHTML = `
+          <div class="uw-node-visual">
+            <div class="uw-node-halo"></div>
+            <img src="${ASSETS[st.img]}" alt="${st.shortName}" />
+          </div>
+          <div class="uw-node-label">
+            <span class="uw-node-rank">${st.rank}</span>
+            <span class="uw-node-name">${st.shortName}</span>
+          </div>
+        `;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          stopTour();
+          selectStation(st.id, true);
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopTour();
+            selectStation(st.id, true);
+          }
+        });
+        nodesLayer.appendChild(el);
+        nodeEls[st.id] = { el, station: st, idx };
+
+        // SVG leader line + anchor dot
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("class", "leader-line");
+        path.setAttribute("pathLength", "100");
+        path.setAttribute("stroke-dasharray", "100");
+        path.setAttribute("stroke-dashoffset", "100");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("class", "leader-dot");
+        dot.setAttribute("r", "3.5");
+        dot.setAttribute("opacity", "0");
+
+        leaderGroup.appendChild(path);
+        leaderGroup.appendChild(dot);
+        leaderEls[st.id] = { path, dot };
+      });
+
+      // Build Quick Jump Tabs
+      quickTabs.innerHTML = "";
+      rec.stations.forEach((st, idx) => {
+        const b = document.createElement("button");
+        b.className = "uw-qtab";
+        b.dataset.id = st.id;
+        b.textContent = `${idx + 1}. ${st.shortName}`;
+        b.addEventListener("click", () => {
+          stopTour();
+          if (targetProgress < 0.85) setTargetExplode(1);
+          selectStation(st.id, false);
+        });
+        quickTabs.appendChild(b);
+      });
+
+      // Build Verbatim Bag Ingredient Panel (interactive segments!)
+      verbatimPanel.innerHTML = "";
+      rec.verbatimSegments.forEach((seg, idx) => {
+        const span = document.createElement("span");
+        span.className = "v-seg";
+        span.dataset.id = seg.id;
+        span.textContent = seg.text;
+        span.title = "Click to spotlight in exploded kibble";
+        span.addEventListener("click", () => {
+          stopTour();
+          if (targetProgress < 0.85) setTargetExplode(1);
+          selectStation(seg.id, false);
+        });
+        verbatimPanel.appendChild(span);
+        if (idx < rec.verbatimSegments.length - 1) {
+          verbatimPanel.appendChild(document.createTextNode(", "));
+        }
+      });
+
+      updateInspector();
+      syncSelectionClasses();
+    }
+
+    function selectStation(id, toggleIfSame) {
+      if (toggleIfSame && selectedId === id) {
+        selectedId = null;
+      } else {
+        selectedId = id;
+      }
+      updateInspector();
+      syncSelectionClasses();
+    }
+
+    function syncSelectionClasses() {
+      const hasSel = selectedId !== null && progress > 0.35;
+      Object.entries(nodeEls).forEach(([id, obj]) => {
+        const isSel = selectedId === id;
+        obj.el.classList.toggle("selected", isSel);
+        obj.el.classList.toggle("dimmed", hasSel && !isSel);
+        if (leaderEls[id]) {
+          leaderEls[id].path.classList.toggle("active", isSel);
+          leaderEls[id].path.classList.toggle("dimmed", hasSel && !isSel);
+        }
+      });
+
+      quickTabs.querySelectorAll(".uw-qtab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.id === selectedId);
+      });
+
+      verbatimPanel.querySelectorAll(".v-seg").forEach((s) => {
+        s.classList.toggle("lit", s.dataset.id === selectedId);
+      });
+    }
+
+    function updateInspector() {
+      const rec = RECIPES[currentRecipeKey];
+      const inspImg = document.getElementById("inspImg");
+      const inspEyebrow = document.getElementById("inspEyebrow");
+      const inspTitle = document.getElementById("inspTitle");
+      const inspDesc = document.getElementById("inspDesc");
+      const inspChips = document.getElementById("inspChips");
+      const stepCounter = document.getElementById("stepCounter");
+
+      if (!selectedId) {
+        inspImg.src = ASSETS[rec.bag];
+        inspImg.alt = rec.name;
+        inspEyebrow.textContent = `${rec.name} · ${rec.kcal} kcal/cup†`;
+        inspTitle.textContent = "Real Animal Nutrition, Purposefully Bound Without Starch";
+        inspDesc.textContent = rec.tagline;
+        inspChips.innerHTML = [
+          "40% Min Protein (98% Animal)",
+          "26% Min Fat",
+          "<10% Est. Digestible Carbs†",
+          "600M CFU/lb* Live Microorganisms"
+        ].map((c, i) => `<span class="uw-ing-chip ${i === 0 ? 'accent' : ''}">${c}</span>`).join("");
+        stepCounter.textContent = "Recipe Overview";
+      } else {
+        const idx = rec.stations.findIndex((s) => s.id === selectedId);
+        const st = rec.stations[idx] || rec.stations[0];
+        inspImg.src = ASSETS[st.img];
+        inspImg.alt = st.shortName;
+        inspEyebrow.textContent = `${rec.name} · ${st.rank}`;
+        inspTitle.textContent = st.title;
+        inspDesc.textContent = st.desc;
+        inspChips.innerHTML = st.chips
+          .map((c) => `<span class="uw-ing-chip ${st.id === 'protein' ? 'accent' : ''}">${c}</span>`)
+          .join("");
+        stepCounter.textContent = `Ingredient ${idx + 1} of ${rec.stations.length}`;
+      }
+    }
+
+    function setTargetExplode(val) {
+      targetProgress = Math.max(0, Math.min(1, val));
+      updateControlsUI();
+      if (targetProgress < 0.25) {
+        selectedId = null;
+        updateInspector();
+        syncSelectionClasses();
+      } else if (targetProgress > 0.8 && !selectedId) {
+        selectedId = "protein";
+        updateInspector();
+        syncSelectionClasses();
+      }
+    }
+
+    function updateControlsUI() {
+      const pct = Math.round((isDraggingSlider ? progress : targetProgress) * 100);
+      explodeSlider.value = pct;
+      explodeSlider.style.setProperty("--pct", pct + "%");
+      sliderPct.textContent = pct + "%";
+
+      const isOpen = targetProgress >= 0.5;
+      explodeBtnText.textContent = isOpen ? "Reassemble Kibble" : "Explode Kibble";
+      document.getElementById("explodeBtnIcon").innerHTML = isOpen
+        ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'
+        : '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>';
+    }
+
+    function stepStation(dir) {
+      stopTour();
+      const rec = RECIPES[currentRecipeKey];
+      if (targetProgress < 0.85) setTargetExplode(1);
+      const ids = rec.stations.map((s) => s.id);
+      if (!selectedId) {
+        selectStation(dir > 0 ? ids[0] : ids[ids.length - 1], false);
+      } else {
+        const idx = ids.indexOf(selectedId);
+        const nextIdx = (idx + dir + ids.length) % ids.length;
+        selectStation(ids[nextIdx], false);
+      }
+    }
+
+    function startTour() {
+      tourActive = true;
+      tourBtn.classList.add("active");
+      setTargetExplode(1);
+      const ids = RECIPES[currentRecipeKey].stations.map((s) => s.id);
+      let idx = selectedId ? Math.max(0, ids.indexOf(selectedId)) : 0;
+      selectStation(ids[idx], false);
+      clearInterval(tourTimer);
+      tourTimer = setInterval(() => {
+        if (!tourActive) return;
+        idx = (idx + 1) % ids.length;
+        selectStation(ids[idx], false);
+      }, 3400);
+    }
+
+    function stopTour() {
+      if (!tourActive) return;
+      tourActive = false;
+      tourBtn.classList.remove("active");
+      clearInterval(tourTimer);
+    }
+
+    // ---------- MAIN ANIMATION LOOP ----------
+    function easeOutBack(t) {
+      const c1 = 1.38;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    function renderFrame(now) {
+      const t = (now - startTime) * 0.001;
+      const rect = stageEl.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+      const cx = W * 0.5;
+      const cy = H * 0.44;
+      const isMobile = W <= 600;
+
+      // Smooth spring physics toward targetProgress
+      if (!isDraggingSlider) {
+        const diff = targetProgress - progress;
+        velocity = (velocity + diff * 0.14) * 0.72;
+        progress += velocity;
+        if (Math.abs(diff) < 0.0008 && Math.abs(velocity) < 0.0008) {
+          progress = targetProgress;
+          velocity = 0;
+        }
+      }
+
+      const p = clamp01(progress);
+
+      // Update slider visual smoothly while animating
+      if (!isDraggingSlider) {
+        const pct = Math.round(p * 100);
+        explodeSlider.value = pct;
+        explodeSlider.style.setProperty("--pct", pct + "%");
+        sliderPct.textContent = pct + "%";
+      }
+
+      // 1. Kibble hero vs cracked transition
+      const crackT = clamp01((p - 0.12) / 0.34);
+      const bobY = Math.sin(t * 1.9) * 4.5 * (1 - p * 0.45);
+      const tensionShake = (p > 0.03 && p < 0.28)
+        ? Math.sin(t * 54) * 3.2 * Math.sin(((p - 0.03) / 0.25) * Math.PI)
+        : 0;
+
+      const tiltX = mouseOffset.x * 10 * (1 - p * 0.3);
+      const tiltY = mouseOffset.y * 8 * (1 - p * 0.3);
+
+      const heroScale = 1 + p * 0.12 - crackT * 0.18;
+      kibbleHero.style.opacity = (1 - crackT).toFixed(3);
+      kibbleHero.style.transform = `translate3d(${(tensionShake + tiltX).toFixed(1)}px, ${(bobY + tiltY).toFixed(1)}px, 0) scale(${heroScale.toFixed(3)}) rotate(${(Math.sin(t * 0.9) * 1.6).toFixed(2)}deg)`;
+
+      const crackedScale = 0.84 + crackT * 0.18 - clamp01((p - 0.45) / 0.55) * 0.10;
+      kibbleCracked.style.opacity = crackT.toFixed(3);
+      kibbleCracked.style.transform = `translate3d(${(tiltX * 0.65).toFixed(1)}px, ${(bobY * 0.8 + tiltY * 0.65).toFixed(1)}px, 0) scale(${crackedScale.toFixed(3)})`;
+
+      // Aura & click hint (completely hidden once cracking begins)
+      const auraScale = 0.92 + Math.sin(t * 2.1) * 0.06 + p * 0.38;
+      kibbleAura.style.transform = `scale(${auraScale.toFixed(3)})`;
+      kibbleAura.style.opacity = (0.62 + crackT * 0.28).toFixed(3);
+      const hintAlpha = Math.max(0, 1 - p * 6.0);
+      pulseRing.style.opacity = Math.max(0, 1 - p * 4.5).toFixed(3);
+      pulseRing.style.display = p > 0.24 ? "none" : "";
+      kibbleHint.style.opacity = hintAlpha.toFixed(3);
+      kibbleHint.style.display = p > 0.16 ? "none" : "inline-flex";
+
+      // 2. Position all 5 photorealistic ingredient stations & SVG leader curves
+      const rec = RECIPES[currentRecipeKey];
+      rec.stations.forEach((st, idx) => {
+        const obj = nodeEls[st.id];
+        const lObj = leaderEls[st.id];
+        if (!obj || !lObj) return;
+
+        // Subtle stagger per ingredient
+        const localT = clamp01((p - (0.14 + idx * 0.035)) / 0.68);
+        const eased = localT <= 0 ? 0 : easeOutBack(localT);
+        const pos = isMobile ? st.mobilePos : st.pos;
+        const tx = pos.x * W;
+        const ty = pos.y * H;
+
+        const floatY = Math.sin(t * 1.65 + idx * 1.25) * 5.2 * localT;
+        const floatX = Math.cos(t * 1.15 + idx * 0.9) * 2.2 * localT;
+
+        const curX = cx + (tx - cx) * eased + floatX;
+        const curY = cy + (ty - cy) * eased + floatY;
+        const scale = 0.22 + 0.78 * clamp01(eased);
+        const opacity = clamp01(localT * 1.65);
+
+        obj.el.style.left = `${curX.toFixed(1)}px`;
+        obj.el.style.top = `${curY.toFixed(1)}px`;
+        obj.el.style.opacity = opacity.toFixed(3);
+        obj.el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        obj.el.classList.toggle("interactive", localT > 0.55);
+
+        // Curved brushed-gold SVG leader line from kibble rim to node center
+        const dx = curX - cx;
+        const dy = curY - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const startOff = Math.min(dist * 0.34, isMobile ? 54 : 74);
+        const endOff = Math.min(dist * 0.34, isMobile ? 46 : 64);
+        const sx = cx + (dx / dist) * startOff;
+        const sy = cy + (dy / dist) * startOff;
+        const ex = curX - (dx / dist) * endOff;
+        const ey = curY - (dy / dist) * endOff;
+
+        // Gentle organic arc control point
+        const mx = (sx + ex) * 0.5 + (dy / dist) * 14 * (idx % 2 === 0 ? 1 : -1);
+        const my = (sy + ey) * 0.5 - (dx / dist) * 14 * (idx % 2 === 0 ? 1 : -1);
+
+        lObj.path.setAttribute("d", `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+        const lineT = clamp01((p - 0.38) / 0.48);
+        lObj.path.setAttribute("stroke-dashoffset", ((1 - lineT) * 100).toFixed(1));
+        lObj.dot.setAttribute("cx", ex.toFixed(1));
+        lObj.dot.setAttribute("cy", ey.toFixed(1));
+        lObj.dot.setAttribute("opacity", lineT.toFixed(2));
+      });
+
+      // 3. Draw Canvas FX (ambient gold dust + shockwave + realistic flying kibble crumbs)
+      ctx.clearRect(0, 0, W, H);
+
+      // Ambient gold dust motes
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        const mx = ((m.x + Math.sin(t * 0.25 + m.phase) * 0.02) * W + W) % W;
+        const my = ((m.y - t * m.speed) % 1 + 1) % 1 * H;
+        const twinkle = 0.55 + 0.45 * Math.sin(t * 2.4 + m.phase);
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 220, 151, ${(m.alpha * twinkle).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      // Expanding kinetic gold shockwave ring on crack
+      if (p > 0.14 && p < 0.78) {
+        const sw = clamp01((p - 0.14) / 0.52);
+        const r = 42 + sw * (isMobile ? 165 : 250);
+        const alpha = Math.sin(sw * Math.PI) * 0.42;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(243, 220, 151, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 2.2 * (1 - sw * 0.6);
+        ctx.stroke();
+      }
+
+      // Realistic baked-kibble crumbs erupting from crack seam
+      if (p > 0.10) {
+        const scaleFactor = Math.min(W, H) / 560;
+        for (let i = 0; i < crumbs.length; i++) {
+          const c = crumbs[i];
+          const cp = clamp01((p - 0.10 - c.delay) / 0.78);
+          if (cp <= 0) continue;
+          // Smooth radial deceleration curve
+          const travel = 1 - Math.pow(1 - cp, 2.35);
+          const d = (22 + c.dist * travel) * scaleFactor;
+          const x = cx + Math.cos(c.angle) * d + Math.sin(t * 1.4 + c.driftPhase) * 3.5 * cp;
+          const y = cy + Math.sin(c.angle) * d + Math.cos(t * 1.2 + c.driftPhase) * 3.5 * cp;
+          const rot = c.rot0 + c.spin * travel + Math.sin(t + c.driftPhase) * 0.15;
+          const fade = clamp01(cp * 4.5) * (1 - clamp01((cp - 0.72) / 0.28) * 0.35);
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = c.color;
+          ctx.beginPath();
+          ctx.moveTo(c.verts[0].x, c.verts[0].y);
+          for (let v = 1; v < c.verts.length; v++) {
+            ctx.lineTo(c.verts[v].x, c.verts[v].y);
+          }
+          ctx.closePath();
+          ctx.fill();
+          // Tiny warm highlight edge on each crumb
+          ctx.strokeStyle = "rgba(229, 195, 101, 0.22)";
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    document.getElementById("btnBacon").addEventListener("click", () => {
+      if (currentRecipeKey === "bacon") return;
+      currentRecipeKey = "bacon";
+      buildRecipeDOM();
+    });
+
+    document.getElementById("btnChicken").addEventListener("click", () => {
+      if (currentRecipeKey === "chicken") return;
+      currentRecipeKey = "chicken";
+      buildRecipeDOM();
+    });
+
+    function toggleExplode() {
+      stopTour();
+      setTargetExplode(targetProgress >= 0.5 ? 0 : 1);
+    }
+
+    kibbleHub.addEventListener("click", toggleExplode);
+    kibbleHub.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleExplode();
+      }
+    });
+    explodeBtn.addEventListener("click", toggleExplode);
+
+    explodeSlider.addEventListener("input", () => {
+      stopTour();
+      isDraggingSlider = true;
+      const v = Number(explodeSlider.value) / 100;
+      progress = v;
+      targetProgress = v;
+      velocity = 0;
+      explodeSlider.style.setProperty("--pct", explodeSlider.value + "%");
+      sliderPct.textContent = explodeSlider.value + "%";
+      if (v > 0.55 && !selectedId) {
+        selectedId = "protein";
+        updateInspector();
+      } else if (v < 0.2 && selectedId) {
+        selectedId = null;
+        updateInspector();
+      }
+      syncSelectionClasses();
+      updateControlsUI();
+    });
+
+    explodeSlider.addEventListener("change", () => {
+      isDraggingSlider = false;
+      updateControlsUI();
+    });
+
+    tourBtn.addEventListener("click", () => {
+      if (tourActive) stopTour();
+      else startTour();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => stepStation(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => stepStation(1));
+
+    document.getElementById("panelToggle").addEventListener("click", () => {
+      const box = document.getElementById("panelBox");
+      const isOpen = box.classList.toggle("open");
+      document.getElementById("panelToggle").setAttribute("aria-expanded", String(isOpen));
+    });
+
+    stageEl.addEventListener("pointermove", (e) => {
+      const r = stageEl.getBoundingClientRect();
+      mouseOffset.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      mouseOffset.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    stageEl.addEventListener("pointerleave", () => {
+      mouseOffset.x = 0;
+      mouseOffset.y = 0;
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // URL query param support for Squarespace embeds (?recipe=chicken&exploded=1&auto=1)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("recipe") === "chicken") currentRecipeKey = "chicken";
+
+    buildRecipeDOM();
+    resizeCanvas();
+    requestAnimationFrame(renderFrame);
+
+    if (params.get("auto") === "1") {
+      setTimeout(() => startTour(), 550);
+    } else if (params.get("exploded") === "1") {
+      progress = 1;
+      targetProgress = 1;
+      selectedId = params.get("select") || "protein";
+      updateInspector();
+      syncSelectionClasses();
+      updateControlsUI();
+    } else {
+      // Gentle default ready state: start intact so visitor gets the delight of clicking,
+      // unless URL specifies exploded=1
+      updateControlsUI();
+    }
+  </script>
+</body>
+</html>
