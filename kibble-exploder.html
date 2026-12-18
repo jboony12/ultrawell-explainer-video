@@ -293,7 +293,7 @@
       stroke: rgba(212, 175, 55, 0.2);
       stroke-width: 1;
       stroke-dasharray: 4 7;
-      transform-origin: 50% 50%;
+      transform-origin: 50% 44%;
       animation: slowSpin 52s linear infinite;
     }
 
@@ -329,7 +329,7 @@
     .uw-kibble-hub {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 44%;
       width: 256px;
       height: 256px;
       transform: translate(-50%, -50%);
@@ -487,7 +487,7 @@
       text-align: center;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       transition: all 0.25s ease;
-      max-width: 252px;
+      max-width: 218px;
     }
 
     .uw-node-rank {
@@ -1190,7 +1190,7 @@
   </div>
 
   <script>
-    const ASSETS = {"kibble_hero": "./kibble-assets/kibble_hero.webp?v=6", "kibble_cracked": "./kibble-assets/kibble_cracked.webp?v=6", "ing_bacon": "./kibble-assets/ing_bacon.webp?v=6", "ing_chicken": "./kibble-assets/ing_chicken.webp?v=6", "ing_egg": "./kibble-assets/ing_egg.webp?v=6", "ing_nutrients": "./kibble-assets/ing_nutrients.webp?v=6", "bacon_bag": "./kibble-assets/bacon_bag.webp?v=6", "chicken_bag": "./kibble-assets/chicken_bag.webp?v=6", "logo": "./kibble-assets/logo.webp?v=6", "ing_fiber": "./kibble-assets/ing_fiber.webp?v=6"};
+    const ASSETS = {"kibble_hero": "./kibble-assets/kibble_hero.webp?v=4", "kibble_cracked": "./kibble-assets/kibble_cracked.webp?v=4", "ing_bacon": "./kibble-assets/ing_bacon.webp?v=4", "ing_chicken": "./kibble-assets/ing_chicken.webp?v=4", "ing_egg": "./kibble-assets/ing_egg.webp?v=4", "ing_miscanthus": "./kibble-assets/ing_miscanthus.webp?v=4", "ing_pumpkin": "./kibble-assets/ing_pumpkin.webp?v=4", "ing_nutrients": "./kibble-assets/ing_nutrients.webp?v=4", "bacon_bag": "./kibble-assets/bacon_bag.webp?v=4", "chicken_bag": "./kibble-assets/chicken_bag.webp?v=4", "logo": "./kibble-assets/logo.webp?v=4"};
 
     const RECIPES = {
       bacon: {
@@ -1205,52 +1205,62 @@
             shortName: "Bacon & Bacon Fat",
             title: "Real Bacon & Tocopherol-Preserved Bacon Fat",
             img: "ing_bacon",
-            pos: { x: 0.195, y: 0.265 },
-            mobilePos: { x: 0.24, y: 0.24 },
+            pos: { x: 0.175, y: 0.275 },
+            mobilePos: { x: 0.22, y: 0.23 },
             desc: "Bacon is the #1 ingredient by weight, followed immediately by bacon fat preserved with mixed tocopherols. Together they anchor ULTRAWELL's 40% minimum crude protein (98% animal-sourced) and 26% minimum fat.",
             chips: ["Bacon", "Bacon Fat (preserved with mixed tocopherols)"]
           },
           {
             id: "binders",
-            rank: "#4–#6 Ingredients",
-            shortName: "Animal-Based Protein & Binders",
-            title: "Animal-Based Protein & Binders",
+            rank: "#4–#6 Binders",
+            shortName: "Egg & Pork Gelatin",
+            title: "Purposeful Animal-Protein Binding Matrix",
             img: "ing_egg",
-            pos: { x: 0.805, y: 0.265 },
-            mobilePos: { x: 0.76, y: 0.24 },
-            desc: "Dried egg product, pork gelatin, and dried egg protein concentrate deliver rich animal-sourced protein while purposefully binding every crunchy kibble — replacing traditional grain, potato, or legume starch binders to keep estimated digestible carbs under 10%†.",
+            pos: { x: 0.825, y: 0.275 },
+            mobilePos: { x: 0.78, y: 0.23 },
+            desc: "Traditional kibble relies on 30–50% starchy carbs to hold pieces together during manufacturing. ULTRAWELL uses dried egg product, pork gelatin, and dried egg protein concentrate as purposeful protein binders — keeping estimated digestible carbs under 10%†.",
             chips: ["Dried Egg Product", "Pork Gelatin", "Dried Egg Protein Concentrate"]
           },
           {
-            id: "fiber",
-            rank: "#3, #9 Ingredients",
-            shortName: "Fiber",
-            title: "Fiber",
-            img: "ing_fiber",
-            pos: { x: 0.195, y: 0.755 },
-            mobilePos: { x: 0.24, y: 0.78 },
-            desc: "Sun-cured ground miscanthus grass and real pumpkin provide clean, non-starch insoluble and soluble dietary fiber — supporting crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
-            chips: ["Sun-cured Ground Miscanthus Grass", "Pumpkin"]
+            id: "miscanthus",
+            rank: "#3 · Functional Fiber",
+            shortName: "Miscanthus Grass",
+            title: "Sun-Cured Ground Miscanthus Grass",
+            img: "ing_miscanthus",
+            pos: { x: 0.135, y: 0.67 },
+            mobilePos: { x: 0.18, y: 0.61 },
+            desc: "A clean, non-starch insoluble plant fiber harvested and sun-cured without grain fillers. Supports crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
+            chips: ["Sun-cured Ground Miscanthus Grass"]
           },
           {
             id: "nutrients",
             rank: "Joint, Minerals & DFM*",
             shortName: "Joint, Minerals & 600M CFU*",
-            title: "Joint Nutrients, Minerals & Live Microorganisms*",
+            title: "Chelated Minerals, Joint Nutrients & Live Microorganisms*",
             img: "ing_nutrients",
-            pos: { x: 0.805, y: 0.755 },
-            mobilePos: { x: 0.76, y: 0.78 },
-            desc: "Combines glucosamine hydrochloride, chondroitin sulfate, essential minerals and electrolytes (dicalcium phosphate, calcium carbonate, potassium chloride, dried vinegar), chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
-            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Dicalcium Phosphate", "Calcium Carbonate", "Potassium Chloride", "Dried Vinegar", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+            pos: { x: 0.865, y: 0.67 },
+            mobilePos: { x: 0.82, y: 0.61 },
+            desc: "Includes glucosamine hydrochloride, chondroitin sulfate, chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
+            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+          },
+          {
+            id: "pumpkin",
+            rank: "Whole-Food Fiber & Minerals",
+            shortName: "Pumpkin & Finishers",
+            title: "Pumpkin & Balanced Mineral Finishers",
+            img: "ing_pumpkin",
+            pos: { x: 0.50, y: 0.835 },
+            mobilePos: { x: 0.50, y: 0.845 },
+            desc: "Whole pumpkin pairs with miscanthus grass for balanced soluble and insoluble fiber, complemented by dicalcium phosphate, calcium carbonate, potassium chloride, and dried vinegar for mineral balance and freshness.",
+            chips: ["Pumpkin", "Dicalcium Phosphate", "Dried Vinegar", "Calcium Carbonate", "Potassium Chloride"]
           }
         ],
         verbatimSegments: [
           { id: "protein", text: "Bacon, Bacon Fat (preserved with mixed tocopherols)" },
-          { id: "fiber", text: "Sun-cured Ground Miscanthus Grass" },
+          { id: "miscanthus", text: "Sun-cured Ground Miscanthus Grass" },
           { id: "binders", text: "Dried Egg Product, Pork Gelatin, Dried Egg Protein Concentrate" },
-          { id: "nutrients", text: "Dicalcium Phosphate, Dried Vinegar" },
-          { id: "fiber", text: "Pumpkin" },
-          { id: "nutrients", text: "Calcium Carbonate, Potassium Chloride, Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
+          { id: "pumpkin", text: "Dicalcium Phosphate, Dried Vinegar, Pumpkin, Calcium Carbonate, Potassium Chloride" },
+          { id: "nutrients", text: "Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
         ]
       },
       chicken: {
@@ -1265,52 +1275,62 @@
             shortName: "Chicken & Chicken Fat",
             title: "Real Chicken & Tocopherol-Preserved Chicken Fat",
             img: "ing_chicken",
-            pos: { x: 0.195, y: 0.265 },
-            mobilePos: { x: 0.24, y: 0.24 },
+            pos: { x: 0.175, y: 0.275 },
+            mobilePos: { x: 0.22, y: 0.23 },
             desc: "Chicken is the #1 ingredient by weight, followed by chicken fat preserved with mixed tocopherols. Delivers clean, everyday animal nutrition at 40% minimum crude protein (98% animal-sourced) and 475 kcal per cup†.",
             chips: ["Chicken", "Chicken Fat (preserved with mixed tocopherols)"]
           },
           {
             id: "binders",
-            rank: "#4–#6 Ingredients",
-            shortName: "Animal-Based Protein & Binders",
-            title: "Animal-Based Protein & Binders",
+            rank: "#4–#6 Binders",
+            shortName: "Egg & Pork Gelatin",
+            title: "Purposeful Animal-Protein Binding Matrix",
             img: "ing_egg",
-            pos: { x: 0.805, y: 0.265 },
-            mobilePos: { x: 0.76, y: 0.24 },
-            desc: "Dried egg product, pork gelatin, and dried egg protein concentrate deliver rich animal-sourced protein while purposefully binding every crunchy kibble — replacing traditional grain, potato, or legume starch binders to keep estimated digestible carbs under 10%†.",
+            pos: { x: 0.825, y: 0.275 },
+            mobilePos: { x: 0.78, y: 0.23 },
+            desc: "Replaces traditional grain, potato, and legume starch binders with dried egg product, pork gelatin, and dried egg protein concentrate — binding every crunchy kibble while keeping estimated digestible carbs under 10%†.",
             chips: ["Dried Egg Product", "Pork Gelatin", "Dried Egg Protein Concentrate"]
           },
           {
-            id: "fiber",
-            rank: "#3, #9 Ingredients",
-            shortName: "Fiber",
-            title: "Fiber",
-            img: "ing_fiber",
-            pos: { x: 0.195, y: 0.755 },
-            mobilePos: { x: 0.24, y: 0.78 },
-            desc: "Sun-cured ground miscanthus grass and real pumpkin provide clean, non-starch insoluble and soluble dietary fiber — supporting crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
-            chips: ["Sun-cured Ground Miscanthus Grass", "Pumpkin"]
+            id: "miscanthus",
+            rank: "#3 · Functional Fiber",
+            shortName: "Miscanthus Grass",
+            title: "Sun-Cured Ground Miscanthus Grass",
+            img: "ing_miscanthus",
+            pos: { x: 0.135, y: 0.67 },
+            mobilePos: { x: 0.18, y: 0.61 },
+            desc: "A clean, non-starch insoluble plant fiber harvested and sun-cured without grain fillers. Supports crunchy kibble structure and daily digestive consistency within a 9% max fiber profile.",
+            chips: ["Sun-cured Ground Miscanthus Grass"]
           },
           {
             id: "nutrients",
             rank: "Joint, Minerals & DFM*",
             shortName: "Joint, Minerals & 600M CFU*",
-            title: "Joint Nutrients, Minerals & Live Microorganisms*",
+            title: "Chelated Minerals, Joint Nutrients & Live Microorganisms*",
             img: "ing_nutrients",
-            pos: { x: 0.805, y: 0.755 },
-            mobilePos: { x: 0.76, y: 0.78 },
-            desc: "Combines glucosamine hydrochloride, chondroitin sulfate, essential minerals and electrolytes (potassium chloride, salt, dried vinegar, natural flavors), chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
-            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Potassium Chloride", "Salt", "Dried Vinegar", "Natural Flavors", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+            pos: { x: 0.865, y: 0.67 },
+            mobilePos: { x: 0.82, y: 0.61 },
+            desc: "Includes glucosamine hydrochloride, chondroitin sulfate, chelated proteinate trace minerals, selenium yeast, six dried probiotic fermentation products (600M CFU/lb* — a source of live, naturally occurring microorganisms), and a complete vitamin and mineral package for adult maintenance.",
+            chips: ["Glucosamine Hydrochloride", "Chondroitin Sulfate", "Iron / Zinc / Copper / Manganese Proteinates", "Selenium Yeast", "6 Dried Probiotic Fermentation Products", "Complete Vitamin & Mineral Package"]
+          },
+          {
+            id: "pumpkin",
+            rank: "Whole-Food Fiber & Finishers",
+            shortName: "Pumpkin & Finishers",
+            title: "Pumpkin, Electrolytes & Savory Finishers",
+            img: "ing_pumpkin",
+            pos: { x: 0.50, y: 0.835 },
+            mobilePos: { x: 0.50, y: 0.845 },
+            desc: "Whole pumpkin pairs with miscanthus grass for balanced soluble and insoluble fiber, rounded out with dried vinegar, natural flavors, potassium chloride, and salt for electrolyte balance and palatability.",
+            chips: ["Pumpkin", "Dried Vinegar", "Natural Flavors", "Potassium Chloride", "Salt"]
           }
         ],
         verbatimSegments: [
           { id: "protein", text: "Chicken, Chicken Fat (preserved with mixed tocopherols)" },
-          { id: "fiber", text: "Sun-cured Ground Miscanthus Grass" },
+          { id: "miscanthus", text: "Sun-cured Ground Miscanthus Grass" },
           { id: "binders", text: "Dried Egg Product, Pork Gelatin, Dried Egg Protein Concentrate" },
-          { id: "nutrients", text: "Dried Vinegar, Natural Flavors" },
-          { id: "fiber", text: "Pumpkin" },
-          { id: "nutrients", text: "Potassium Chloride, Salt, Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
+          { id: "pumpkin", text: "Dried Vinegar, Natural Flavors, Pumpkin, Potassium Chloride, Salt" },
+          { id: "nutrients", text: "Iron Proteinate, Zinc Proteinate, Glucosamine Hydrochloride, Chondroitin Sulfate, Copper Proteinate, Manganese Proteinate, Selenium Yeast, six dried probiotic fermentation products, plus a complete vitamin and mineral package." }
         ]
       }
     };
@@ -1409,7 +1429,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       svgLayer.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
       const cx = rect.width * 0.5;
-      const cy = rect.height * 0.50;
+      const cy = rect.height * 0.44;
       const rings = svgLayer.querySelectorAll("circle");
       const scale = Math.min(rect.width, rect.height) / 585;
       if (rings.length >= 3) {
@@ -1674,7 +1694,7 @@
       const W = rect.width;
       const H = rect.height;
       const cx = W * 0.5;
-      const cy = H * 0.50;
+      const cy = H * 0.44;
       const isMobile = W <= 600;
 
       // Smooth spring physics toward targetProgress
